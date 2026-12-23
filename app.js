@@ -178,17 +178,6 @@
 
   syncButtons();
 
-  /* ---------- FIT-TO-VIEWPORT (never scroll) ---------- */
-  var fitStage = document.getElementById('fit-stage');
-  function fitViewport() {
-    if (isStatic || !fitStage) return;
-    var scale = Math.min((window.innerWidth - 8) / 1920, (window.innerHeight - 8) / 1126);
-    scale = Math.max(0.2, Math.min(scale, 1.5));
-    fitStage.style.transform = 'scale(' + scale.toFixed(4) + ')';
-  }
-  fitViewport();
-  window.addEventListener('resize', fitViewport);
-
   /* ---------- CARD INTERACTIONS (no cross-hover) ---------- */
   var hoveredCardId = null;
 
