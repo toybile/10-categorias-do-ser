@@ -34,7 +34,7 @@ Diagrama interativo e animado das **10 categorias do ser** em Aristóteles, cons
 ### 2. Primeiro molde básico (wireframe)
 ![Primeiro molde básico em P&B](assets/molde-basico-wireframe.png)
 
-## Variações visuais exportadas (`1920×1080`)
+## Variações visuais exportadas (`4K · 3840×2160`)
 
 | Tema | Preview |
 |---|---|
@@ -43,6 +43,18 @@ Diagrama interativo e animado das **10 categorias do ser** em Aristóteles, cons
 | **Editorial Clássico** | ![](assets/imagens/03-editorial-classico.png) |
 | **Minimalista Claro** | ![](assets/imagens/04-minimalista-claro.png) |
 | **Esboço Técnico** | ![](assets/imagens/05-esboco-tecnico.png) |
+
+## Downloads em 8K (`7680×4320`)
+
+Links diretos (mantidos fora do embed do README para carregamento rápido da página):
+
+- [01 · Quadriculado (8K)](assets/imagens-8k/01-quadriculado-8k.png)
+- [02 · Obsidian Dark (8K)](assets/imagens-8k/02-obsidian-dark-8k.png)
+- [03 · Editorial Clássico (8K)](assets/imagens-8k/03-editorial-classico-8k.png)
+- [04 · Minimalista Claro (8K)](assets/imagens-8k/04-minimalista-claro-8k.png)
+- [05 · Esboço Técnico (8K)](assets/imagens-8k/05-esboco-tecnico-8k.png)
+
+> *Nota técnica:* o export em 16K (`15360×8640`) foi testado empiricamente, mas o Edge/Chromium headless trunca o buffer de textura acima de 8K; por isso os arquivos de alta resolução usam **8K real (`7680×4320`)** verificado sem corte.
 
 ## Parâmetros de URL úteis
 
