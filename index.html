@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="quadriculado" data-anim="always">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 Categorias do Ser (Aristóteles)</title>
+<script>
+  (function () {
+    var allowedThemes = ['quadriculado', 'obsidian', 'editorial', 'claro', 'esboco'];
+    var raw = (location.search ? location.search.slice(1) : '') + '&' + (location.hash ? location.hash.slice(1) : '');
+    var params = new URLSearchParams(raw);
+    var t = params.get('theme');
+    if (!t) {
+      try { t = localStorage.getItem('cat-aristoteles-theme'); } catch (e) {}
+    }
+    if (allowedThemes.indexOf(t) === -1) t = 'quadriculado';
+    document.documentElement.setAttribute('data-theme', t);
+    if (params.get('static') === '1') {
+      document.documentElement.setAttribute('data-static', '1');
+      document.documentElement.setAttribute('data-anim', 'paused');
+    } else {
+      var a = params.get('anim');
+      if (a === 'always' || a === 'hover' || a === 'paused') {
+        document.documentElement.setAttribute('data-anim', a);
+      } else {
+        try {
+          var savedAnim = localStorage.getItem('cat-aristoteles-anim');
+          if (savedAnim === 'always' || savedAnim === 'hover' || savedAnim === 'paused') {
+            document.documentElement.setAttribute('data-anim', savedAnim);
+          }
+        } catch (e) {}
+      }
+    }
+  })();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page-shell">
+<div class="fit-stage" id="fit-stage">
+
+  <!-- INTERACTIVE CONTROL BAR (hidden in static=1 and print) -->
+  <nav class="control-bar" aria-label="Controles de tema e animação">
+    <div class="ctrl-group">
+      <span class="ctrl-label">TEMA</span>
+      <div class="pill-row" role="tablist" aria-label="Escolher tema visual">
+        <button class="pill-btn" data-set-theme="quadriculado" type="button">Quadriculado</button>
+        <button class="pill-btn" data-set-theme="obsidian" type="button">Obsidian Dark</button>
+        <button class="pill-btn" data-set-theme="editorial" type="button">Editorial</button>
+        <button class="pill-btn" data-set-theme="claro" type="button">Claro</button>
+        <button class="pill-btn" data-set-theme="esboco" type="button">Esboço</button>
+      </div>
+    </div>
+
+    <div class="ctrl-divider"></div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">ANIMAÇÃO</span>
+      <div class="pill-row" role="tablist" aria-label="Modo de animação">
+        <button class="pill-btn" data-set-anim="always" type="button">Sempre</button>
+        <button class="pill-btn" data-set-anim="hover" type="button">No Hover</button>
+        <button class="pill-btn" data-set-anim="paused" type="button">Pausado</button>
+      </div>
+    </div>
+
+    <div class="ctrl-hint">Clique em qualquer card para abrir notas</div>
+  </nav>
+
+  <!-- MAIN CANVAS (1920x1080 exact in static=1) -->
+  <div class="canvas">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="title-block">
+        <span class="eyebrow-pill">ONTOLOGIA &amp; LÓGICA · ARISTÓTELES</span>
+        <h1>10 Categorias do Ser (Aristóteles)</h1>
+        <div class="subtitle">Derivação ontológica — Aristóteles (<em>Categorias</em>, 1b25–2a4) e Tomás de Aquino (<em>In Metaph.</em> V, lect. 9)</div>
+      </div>
+
+      <div class="legend-box">
+        <span class="legend-label">LEGENDA</span>
+        <div class="legend-item">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5" class="svg-subj"/>
+          </svg>
+          <span>Sujeito (substância)</span>
+        </div>
+        <div class="legend-item">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" class="svg-ext"/>
+          </svg>
+          <span>Algo extrínseco</span>
+        </div>
+        <div class="legend-item">
+          <svg width="32" height="22" viewBox="0 0 32 22" aria-hidden="true">
+            <line x1="2" y1="11" x2="24" y2="11" class="svg-accent-line" stroke-width="2.2"/>
+            <polyline points="19,6 26,11 19,16" fill="none" class="svg-accent-line" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Direção / referência</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main class="main-grid">
+
+      <!-- COLUMN 1: INTRÍNSECO AO SUJEITO -->
+      <section class="column">
+        <div class="group-header">
+          <span>INTRÍNSECO AO SUJEITO</span>
+          <span class="range">01–03</span>
+        </div>
+
+        <div class="col-container">
+          <!-- 01. Substância -->
+          <article class="card card-substancia" data-id="01" tabindex="0" role="button" aria-label="Abrir detalhes de 01 Substância">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="badge">01</span>
+                <h2 class="card-title">Substância</h2>
+              </div>
+              <span class="card-tag">Sujeito · Essência</span>
+            </div>
+
+            <div class="svg-stage">
+              <svg class="cat-svg svg-01" width="260" height="162" viewBox="0 0 260 162" aria-hidden="true">
+                <!-- Outer dashed autonomy ring -->
+                <circle class="sub-ring" cx="130" cy="72" r="54" fill="none" stroke-width="1.4" stroke-dasharray="4 4"/>
+                <!-- Axial ticks N/S/E/W -->
+                <g class="sub-ticks">
+                  <line x1="130" y1="10" x2="130" y2="26" stroke-width="1.5"/>
+                  <line x1="130" y1="118" x2="130" y2="134" stroke-width="1.5"/>
+                  <line x1="68" y1="72" x2="84" y2="72" stroke-width="1.5"/>
+                  <line x1="176" y1="72" x2="192" y2="72" stroke-width="1.5"/>
+                </g>
+                <!-- Main Subject ○ -->
+                <circle cx="130" cy="72" r="35" class="svg-subj" stroke-width="3.6"/>
+                <text x="130" y="76" text-anchor="middle" class="svg-mono-mid" font-size="11" font-weight="700">EM SI</text>
+                <text x="130" y="153" text-anchor="middle" class="micro-caption">sujeito (○)</text>
+              </svg>
+            </div>
+
+            <div class="text-bottom">
+              <p class="card-desc">Essência do próprio sujeito;<br>aquilo que existe em si mesmo, não em outro.</p>
+              <div class="card-ex"><strong>Ex.:</strong> homem, cavalo</div>
+            </div>
+          </article>
+
+          <!-- Vertical Branched Connector -->
+          <div class="vert-connector" aria-hidden="true">
+            <svg width="460" height="58" viewBox="0 0 460 58" class="vert-conn-svg">
+              <line x1="230" y1="0" x2="230" y2="16" class="svg-conn-line" stroke-width="1.6"/>
+              <rect x="65" y="14" width="330" height="22" rx="4" class="svg-conn-pill" stroke-width="1.1"/>
+              <text x="230" y="29" text-anchor="middle" class="svg-conn-text" font-size="10.5" font-weight="700">EXISTE NO SUJEITO (acidentes intrínsecos)</text>
+              <line x1="230" y1="36" x2="230" y2="46" class="svg-conn-line" stroke-width="1.6"/>
+              <line x1="115" y1="46" x2="345" y2="46" class="svg-conn-line" stroke-width="1.4"/>
+              <line x1="115" y1="46" x2="115" y2="54" class="svg-conn-line" stroke-width="1.4"/>
+              <polyline points="111,50 115,55 119,50" fill="none" class="svg-conn-line" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="345" y1="46" x2="345" y2="54" class="svg-conn-line" stroke-width="1.4"/>
+              <polyline points="341,50 345,55 349,50" fill="none" class="svg-conn-line" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Sub-block: 02 Quantidade & 03 Qualidade -->
+          <div class="sub-group">
+            <div class="sub-group-label">Inerentes ao sujeito · (Matéria &amp; Forma)</div>
+            <div class="sub-pair">
+              <!-- 02. Quantidade -->
+              <article class="card card-vertical" data-id="02" tabindex="0" role="button" aria-label="Abrir detalhes de 02 Quantidade">
+                <div class="card-head">
+                  <div class="card-title-wrap">
+                    <span class="badge">02</span>
+                    <h2 class="card-title card-title-sm">Quantidade</h2>
+                  </div>
+                  <span class="card-tag">Matéria · Extensão</span>
+                </div>
+
+                <div class="svg-stage">
+                  <svg class="cat-svg svg-02" width="174" height="140" viewBox="0 0 174 140" aria-hidden="true">
+                    <defs>
+                      <clipPath id="clip-qty">
+                        <circle cx="80" cy="60" r="32"/>
+                      </clipPath>
+                    </defs>
+                    <g class="qty-pulse">
+                      <g clip-path="url(#clip-qty)">
+                        <circle cx="80" cy="60" r="32" class="svg-subj-fill-only"/>
+                        <g class="svg-grid-lines" stroke-width="1.1" stroke-dasharray="3 2">
+                          <line x1="64" y1="26" x2="64" y2="94"/>
+                          <line x1="80" y1="26" x2="80" y2="94"/>
+                          <line x1="96" y1="26" x2="96" y2="94"/>
+                          <line x1="46" y1="44" x2="114" y2="44"/>
+                          <line x1="46" y1="60" x2="114" y2="60"/>
+                          <line x1="46" y1="76" x2="114" y2="76"/>
+                        </g>
+                      </g>
+                      <circle cx="80" cy="60" r="32" fill="none" class="svg-subj-stroke-only" stroke-width="3"/>
+                      <!-- Horizontal dimension ruler -->
+                      <g class="svg-ruler">
+                        <line x1="48" y1="100" x2="48" y2="116" stroke-width="1.3"/>
+                        <line x1="112" y1="100" x2="112" y2="116" stroke-width="1.3"/>
+                        <line x1="50" y1="108" x2="110" y2="108" stroke-width="1.5"/>
+                        <polyline points="55,104 49,108 55,112" fill="none" stroke-width="1.4" stroke-linejoin="round"/>
+                        <polyline points="105,104 111,108 105,112" fill="none" stroke-width="1.4" stroke-linejoin="round"/>
+                        <line x1="64" y1="105" x2="64" y2="111" stroke-width="1"/>
+                        <line x1="80" y1="105" x2="80" y2="111" stroke-width="1"/>
+                        <line x1="96" y1="105" x2="96" y2="111" stroke-width="1"/>
+                        <!-- Vertical dimension ruler -->
+                        <line x1="122" y1="28" x2="136" y2="28" stroke-width="1.3"/>
+                        <line x1="122" y1="92" x2="136" y2="92" stroke-width="1.3"/>
+                        <line x1="129" y1="30" x2="129" y2="90" stroke-width="1.5"/>
+                        <polyline points="125,35 129,29 133,35" fill="none" stroke-width="1.4" stroke-linejoin="round"/>
+                        <polyline points="125,85 129,91 133,85" fill="none" stroke-width="1.4" stroke-linejoin="round"/>
+                      </g>
+                    </g>
+                    <text x="80" y="132" text-anchor="middle" class="micro-caption">medida interna</text>
+                  </svg>
+                </div>
+
+                <div class="text-bottom">
+                  <p class="card-desc">Extensão e divisão em partes (medida interna).</p>
+                  <div class="card-ex"><strong>Ex.:</strong> 1,80 m; 3 unid.</div>
+                </div>
+              </article>
+
+              <!-- 03. Qualidade -->
+              <article class="card card-vertical" data-id="03" tabindex="0" role="button" aria-label="Abrir detalhes de 03 Qualidade">
+                <div class="card-head">
+                  <div class="card-title-wrap">
+                    <span class="badge">03</span>
+                    <h2 class="card-title card-title-sm">Qualidade</h2>
+                  </div>
+                  <span class="card-tag">Forma · Modo</span>
+                </div>
+
+                <div class="svg-stage">
+                  <svg class="cat-svg svg-03" width="174" height="140" viewBox="0 0 174 140" aria-hidden="true">
+                    <defs>
+                      <clipPath id="clip-qual">
+                        <circle cx="87" cy="60" r="32"/>
+                      </clipPath>
+                    </defs>
+                    <!-- Clean outer halo -->
+                    <circle cx="87" cy="60" r="42" fill="none" class="svg-halo" stroke-width="1.2"/>
+                    <!-- Fixed ○ base -->
+                    <circle cx="87" cy="60" r="32" class="svg-subj-fill-only"/>
+                    <!-- Animated diagonal hatching strictly inside ○ -->
+                    <g clip-path="url(#clip-qual)">
+                      <g class="qual-hatch-wrap">
+                        <g class="qual-hatch-lines" stroke-width="1.8">
+                          <line x1="25" y1="110" x2="105" y2="30"/>
+                          <line x1="33" y1="110" x2="113" y2="30"/>
+                          <line x1="41" y1="110" x2="121" y2="30"/>
+                          <line x1="49" y1="110" x2="129" y2="30"/>
+                          <line x1="57" y1="110" x2="137" y2="30"/>
+                          <line x1="65" y1="110" x2="145" y2="30"/>
+                          <line x1="73" y1="110" x2="153" y2="30"/>
+                          <line x1="81" y1="110" x2="161" y2="30"/>
+                          <line x1="17" y1="110" x2="97" y2="30"/>
+                          <line x1="9" y1="110" x2="89" y2="30"/>
+                          <line x1="1" y1="110" x2="81" y2="30"/>
+                          <line x1="-7" y1="110" x2="73" y2="30"/>
+                          <line x1="89" y1="110" x2="169" y2="30"/>
+                          <line x1="97" y1="110" x2="177" y2="30"/>
+                        </g>
+                      </g>
+                    </g>
+                    <circle cx="87" cy="60" r="32" fill="none" class="svg-subj-stroke-only" stroke-width="3.2"/>
+                    <text x="87" y="132" text-anchor="middle" class="micro-caption">determinação em ○</text>
+                  </svg>
+                </div>
+
+                <div class="text-bottom">
+                  <p class="card-desc">Modo de ser intrínseco que determina o sujeito.</p>
+                  <div class="card-ex"><strong>Ex.:</strong> branco, sábio</div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONNECTOR 1 -->
+      <div class="connector-col" data-conn="left" aria-hidden="true">
+        <svg width="38" height="120" viewBox="0 0 38 120">
+          <line x1="0" y1="60" x2="32" y2="60" class="bridge-conn-line" stroke-width="2" stroke-dasharray="4 3"/>
+          <polyline points="26,53 35,60 26,67" fill="none" class="bridge-conn-line" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- COLUMN 2: PONTE · RELAÇÃO -->
+      <section class="column">
+        <div class="group-header group-header-bridge">
+          <span>PONTE · EM ORDEM A OUTRO</span>
+          <span class="range">04</span>
+        </div>
+
+        <div class="col-container bridge-container">
+          <div class="bridge-note">← inere no sujeito (○)</div>
+
+          <!-- 04. Relação -->
+          <article class="card card-relacao" data-id="04" tabindex="0" role="button" aria-label="Abrir detalhes de 04 Relação">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="badge">04</span>
+                <h2 class="card-title">Relação</h2>
+              </div>
+              <span class="card-tag">ad aliud</span>
+            </div>
+
+            <div class="svg-stage">
+              <svg class="cat-svg svg-04" width="244" height="190" viewBox="0 0 244 190" aria-hidden="true">
+                <!-- Outer enclosing arcs -->
+                <g class="rel-outer-arcs">
+                  <path d="M 58 50 A 78 44 0 0 1 186 50" fill="none" stroke-width="1.6" stroke-dasharray="5 3"/>
+                  <path d="M 58 122 A 78 44 0 0 0 186 122" fill="none" stroke-width="1.6" stroke-dasharray="5 3"/>
+                </g>
+
+                <!-- Concentric field arcs between poles -->
+                <path class="rel-arc rel-arc-1" d="M 96 66 A 28 28 0 0 1 96 106" fill="none" stroke-width="1.6"/>
+                <path class="rel-arc rel-arc-2" d="M 105 60 A 36 36 0 0 1 105 112" fill="none" stroke-width="1.3"/>
+                <path class="rel-arc rel-arc-1" d="M 148 66 A 28 28 0 0 0 148 106" fill="none" stroke-width="1.6"/>
+                <path class="rel-arc rel-arc-2" d="M 139 60 A 36 36 0 0 0 139 112" fill="none" stroke-width="1.3"/>
+
+                <!-- Reference arrow ○ ⇄ ● -->
+                <line x1="87" y1="86" x2="157" y2="86" class="svg-accent-line" stroke-width="2.2"/>
+                <line x1="87" y1="86" x2="157" y2="86" class="rel-signal-line" stroke-width="2.6" stroke-dasharray="8 62" stroke-linecap="round"/>
+                <polyline points="148,80 158,86 148,92" fill="none" class="svg-accent-line" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="96,80 86,86 96,92" fill="none" class="svg-accent-line" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Subject pole ○ -->
+                <circle cx="58" cy="86" r="21" class="svg-subj" stroke-width="3.2"/>
+                <!-- External term pole ● -->
+                <circle cx="186" cy="86" r="21" class="svg-ext"/>
+
+                <!-- Labels -->
+                <text x="58" y="172" text-anchor="middle" class="micro-caption">sujeito (○)</text>
+                <text x="122" y="172" text-anchor="middle" class="svg-mono-soft" font-size="9.5">vínculo</text>
+                <text x="186" y="172" text-anchor="middle" class="micro-caption">termo (●)</text>
+                <text x="122" y="15" text-anchor="middle" class="svg-mono-mid" font-size="10" font-weight="700">ordem a outro</text>
+              </svg>
+            </div>
+
+            <div class="text-bottom">
+              <p class="card-desc">Inere no sujeito, mas seu ser próprio é <strong>referir-se a outro</strong>.</p>
+              <div class="formula-box">Sujeito (○) + Fundamento<br>──▶ Termo (●)</div>
+              <div class="card-ex"><strong>Ex.:</strong> pai de, maior que, semelhante</div>
+            </div>
+          </article>
+
+          <div class="bridge-note">aponta para outro (●) →</div>
+        </div>
+      </section>
+
+      <!-- CONNECTOR 2 -->
+      <div class="connector-col" data-conn="right" aria-hidden="true">
+        <svg width="38" height="120" viewBox="0 0 38 120">
+          <line x1="0" y1="60" x2="32" y2="60" class="bridge-conn-line" stroke-width="2" stroke-dasharray="4 3"/>
+          <polyline points="26,53 35,60 26,67" fill="none" class="bridge-conn-line" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- COLUMN 3: EXTRÍNSECO AO SUJEITO -->
+      <section class="column">
+        <div class="group-header">
+          <span>EXTRÍNSECO AO SUJEITO</span>
+          <span class="range">05–10</span>
+        </div>
+
+        <div class="col-container-bare">
+
+          <!-- ROW 1: PAR CAUSALIDADE (AÇÃO ↔ PAIXÃO) -->
+          <div class="pair-block" data-pair-group="causalidade">
+            <div class="pair-block-header">
+              <span class="pair-label">PAR · CAUSALIDADE (AÇÃO ↔ PAIXÃO)</span>
+              <span class="pair-note">princípio ativo ↔ termo passivo</span>
+            </div>
+            <div class="pair-grid">
+              <!-- 05. Ação -->
+              <article class="card card-horiz" data-id="05" tabindex="0" role="button" aria-label="Abrir detalhes de 05 Ação">
+                <div class="card-head">
+                  <div class="card-title-wrap">
+                    <span class="badge">05</span>
+                    <h2 class="card-title">Ação</h2>
+                  </div>
+                  <span class="card-tag">Agente → Paciente</span>
+                </div>
+                <div class="card-horiz-body">
+                  <div class="icon-box">
+                    <svg class="cat-svg svg-05" width="166" height="122" viewBox="0 0 166 122" aria-hidden="true">
+                      <!-- Impact arc around ● -->
+                      <path class="act-arc" d="M 116 32 A 28 28 0 0 0 116 80" fill="none" stroke-width="1.6" stroke-dasharray="3 2"/>
+                      <!-- Arrow ○ ───▶ ● -->
+                      <path d="M 60 50 Q 88 38 111 50" fill="none" class="svg-accent-line" stroke-width="2.6" stroke-linecap="round"/>
+                      <polyline points="103,42 113,51 101,55" fill="none" class="svg-accent-line" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      <!-- Traveling impulse dot (hidden in static) -->
+                      <circle class="act-impulse impulse-dot" cx="60" cy="50" r="3.8"/>
+                      <!-- Subject ○ -->
+                      <circle cx="38" cy="56" r="18" class="svg-subj" stroke-width="3"/>
+                      <!-- External ● -->
+                      <circle class="act-target svg-ext" cx="132" cy="56" r="14"/>
+                      <text x="38" y="103" text-anchor="middle" class="micro-caption">○ age</text>
+                      <text x="132" y="103" text-anchor="middle" class="micro-caption">sobre ●</text>
+                    </svg>
+                  </div>
+                  <div class="text-side">
+                    <p class="card-desc">Princípio no sujeito atuando sobre algo externo.</p>
+                    <div class="card-ex"><strong>Ex.:</strong> cortar, empurrar</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 06. Paixão -->
+              <article class="card card-horiz" data-id="06" tabindex="0" role="button" aria-label="Abrir detalhes de 06 Paixão">
+                <div class="card-head">
+                  <div class="card-title-wrap">
+                    <span class="badge">06</span>
+                    <h2 class="card-title">Paixão</h2>
+                  </div>
+                  <span class="card-tag">Paciente ← Agente</span>
+                </div>
+                <div class="card-horiz-body">
+                  <div class="icon-box">
+                    <svg class="cat-svg svg-06" width="166" height="122" viewBox="0 0 166 122" aria-hidden="true">
+                      <!-- Reception arc at right border of ○ -->
+                      <path class="pas-arc" d="M 59 34 A 28 28 0 0 1 59 78" fill="none" stroke-width="1.6" stroke-dasharray="3 2"/>
+                      <!-- Arrow ○ ◀─── ● -->
+                      <path d="M 113 50 Q 88 38 62 50" fill="none" class="svg-accent-line" stroke-width="2.6" stroke-linecap="round"/>
+                      <polyline points="72,55 60,51 70,42" fill="none" class="svg-accent-line" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      <!-- Traveling impulse dot (hidden in static) -->
+                      <circle class="pas-impulse impulse-dot" cx="113" cy="50" r="3.8"/>
+                      <!-- Subject ○ -->
+                      <circle class="pas-target svg-subj" cx="38" cy="56" r="18" stroke-width="3"/>
+                      <!-- External ● -->
+                      <circle cx="132" cy="56" r="14" class="svg-ext"/>
+                      <text x="38" y="103" text-anchor="middle" class="micro-caption">○ recebe</text>
+                      <text x="132" y="103" text-anchor="middle" class="micro-caption">de ●</text>
+                    </svg>
+                  </div>
+                  <div class="text-side">
+                    <p class="card-desc">Sujeito recebendo a ação de algo externo.</p>
+                    <div class="card-ex"><strong>Ex.:</strong> ser cortado, ser empurrado</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- ROW 2: PAR MEDIDA EXTRÍNSECA (TEMPO & ESPAÇO) -->
+          <div class="pair-block" data-pair-group="medida">
+            <div class="pair-block-header">
+              <span class="pair-label">PAR · MEDIDA EXTRÍNSECA (TEMPO &amp; ESPAÇO)</span>
+              <span class="pair-note">medidas externas do ente</span>
+            </div>
+            <div class="pair-grid">
+              <!-- 07. Quando (RETÂNGULO RETO igual a Onde + fluxo temporal interno) -->
+              <article class="card card-horiz" data-id="07" tabindex="0" role="button" aria-label="Abrir detalhes de 07 Quando">
+                <div class="card-head">
+                  <div class="card-title-wrap">
+                    <span class="badge">07</span>
+                    <h2 class="card-title">Quando</h2>
+                  </div>
+                  <span class="card-tag">Tempo</span>
+                </div>
+                <div class="card-horiz-body">
+                  <div class="icon-box">
+                    <svg class="cat-svg svg-07" width="166" height="122" viewBox="0 0 166 122" aria-hidden="true">
+                      <defs>
+                        <clipPath id="clip-tempo-rect">
+                          <rect x="17" y="25" width="100" height="60"/>
+                        </clipPath>
+                      </defs>
+                      <!-- Straight rectangle matching Onde -->
+                      <rect x="16" y="24" width="102" height="62" class="svg-field-bg" stroke-width="2"/>
+                      <!-- Flowing temporal waves & ticks clipped strictly inside rectangle -->
+                      <g clip-path="url(#clip-tempo-rect)">
+                        <g class="time-stream">
+                          <!-- Period = 48px, repeated seamlessly across [-48 .. 168] -->
+                          <g class="time-ticks" stroke-width="1">
+                            <line x1="-36" y1="77" x2="-36" y2="84"/>
+                            <line x1="-12" y1="79" x2="-12" y2="84"/>
+                            <line x1="12" y1="77" x2="12" y2="84"/>
+                            <line x1="36" y1="79" x2="36" y2="84"/>
+                            <line x1="60" y1="77" x2="60" y2="84"/>
+                            <line x1="84" y1="79" x2="84" y2="84"/>
+                            <line x1="108" y1="77" x2="108" y2="84"/>
+                            <line x1="132" y1="79" x2="132" y2="84"/>
+                            <line x1="156" y1="77" x2="156" y2="84"/>
+                          </g>
+                          <g class="time-waves" fill="none" stroke-width="1.3">
+                            <path d="M -48 39 Q -36 33 -24 39 T 0 39 T 24 39 T 48 39 T 72 39 T 96 39 T 120 39 T 144 39 T 168 39"/>
+                            <path d="M -48 55 Q -36 49 -24 55 T 0 55 T 24 55 T 48 55 T 72 55 T 96 55 T 120 55 T 144 55 T 168 55"/>
+                            <path d="M -48 70 Q -36 64 -24 70 T 0 70 T 24 70 T 48 70 T 72 70 T 96 70 T 120 70 T 144 70 T 168 70"/>
+                          </g>
+                        </g>
+                      </g>
+                      <!-- Subtle directional arrow inside top-right -->
+                      <g class="time-arrow">
+                        <line x1="94" y1="32" x2="110" y2="32" class="svg-accent-line" stroke-width="1.5" stroke-linecap="round"/>
+                        <polyline points="105,28 111,32 105,36" fill="none" class="svg-accent-line" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </g>
+                      <!-- Geometric corner ticks matching Onde -->
+                      <g class="svg-corners" fill="none" stroke-width="1.5">
+                        <polyline points="12,32 12,20 24,20"/>
+                        <polyline points="110,20 122,20 122,32"/>
+                        <polyline points="12,78 12,90 24,90"/>
+                        <polyline points="110,90 122,90 122,78"/>
+                      </g>
+                      <!-- Subject ○ fixed in center -->
+                      <circle cx="67" cy="55" r="16" class="svg-subj" stroke-width="3"/>
+                      <text x="142" y="58" text-anchor="middle" class="micro-caption">tempo</text>
+                      <text x="67" y="108" text-anchor="middle" class="svg-mono-soft" font-size="9.5">fluxo no tempo (→)</text>
+                    </svg>
+                  </div>
+                  <div class="text-side">
+                    <p class="card-desc">Medida externa de tempo (fluxo em que o sujeito está).</p>
+                    <div class="card-ex"><strong>Ex.:</strong> ontem, ao meio-dia</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 08. Onde -->
+              <article class="card card-horiz" data-id="08" tabindex="0" role="button" aria-label="Abrir detalhes de 08 Onde">
+                <div class="card-head">
+                  <div class="card-title-wrap">
+                    <span class="badge">08</span>
+                    <h2 class="card-title">Onde</h2>
+                  </div>
+                  <span class="card-tag">Espaço</span>
+                </div>
+                <div class="card-horiz-body">
+                  <div class="icon-box">
+                    <svg class="cat-svg svg-08" width="166" height="122" viewBox="0 0 166 122" aria-hidden="true">
+                      <defs>
+                        <pattern id="hatch-vert" width="7" height="7" patternUnits="userSpaceOnUse">
+                          <line x1="0" y1="0" x2="0" y2="7" class="svg-hatch-line" stroke-width="1"/>
+                        </pattern>
+                      </defs>
+                      <!-- Rigid straight rectangle -->
+                      <rect x="16" y="24" width="102" height="62" class="svg-field-bg" stroke-width="2"/>
+                      <rect x="16" y="24" width="102" height="62" fill="url(#hatch-vert)" opacity="0.72"/>
+                      <!-- Subtle coordinate crosshair centered on ○ -->
+                      <g class="space-cross" stroke-width="1" stroke-dasharray="2 2">
+                        <line x1="67" y1="26" x2="67" y2="84"/>
+                        <line x1="18" y1="55" x2="116" y2="55"/>
+                      </g>
+                      <!-- Geometric corner ticks (animated breathing lock) -->
+                      <g class="svg-corners" fill="none" stroke-width="1.5">
+                        <polyline class="corner-tl" points="12,32 12,20 24,20"/>
+                        <polyline class="corner-tr" points="110,20 122,20 122,32"/>
+                        <polyline class="corner-bl" points="12,78 12,90 24,90"/>
+                        <polyline class="corner-br" points="110,90 122,90 122,78"/>
+                      </g>
+                      <!-- Subject ○ inside -->
+                      <circle cx="67" cy="55" r="16" class="svg-subj" stroke-width="3"/>
+                      <text x="142" y="58" text-anchor="middle" class="micro-caption">espaço</text>
+                      <text x="67" y="108" text-anchor="middle" class="svg-mono-soft" font-size="9.5">lugar fixo (espaço)</text>
+                    </svg>
+                  </div>
+                  <div class="text-side">
+                    <p class="card-desc">Medida externa de lugar (espaço ocupado pelo sujeito).</p>
+                    <div class="card-ex"><strong>Ex.:</strong> na praça, em casa</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- ROW 3: INDEPENDENT CARDS (NO SHARED BOX/BRACE) -->
+          <div class="indep-row">
+            <div class="indep-header">
+              <span class="indep-label">CATEGORIAS INDEPENDENTES · DISPOSIÇÃO E PORTE</span>
+              <span class="pair-note">sem chave compartilhada</span>
+            </div>
+            <div class="indep-grid">
+              <!-- 09. Postura -->
+              <article class="card card-horiz" data-id="09" tabindex="0" role="button" aria-label="Abrir detalhes de 09 Postura">
+                <div class="card-head">
+                  <div class="card-title-wrap">
+                    <span class="badge">09</span>
+                    <h2 class="card-title">Postura</h2>
+                  </div>
+                  <span class="card-tag">Disposição no lugar</span>
+                </div>
+                <div class="card-horiz-body">
+                  <div class="icon-box">
+                    <svg class="cat-svg svg-09" width="166" height="122" viewBox="0 0 166 122" aria-hidden="true">
+                      <text x="83" y="20" text-anchor="middle" class="micro-caption">sujeito</text>
+                      <!-- Outer subject frame -->
+                      <rect x="18" y="26" width="130" height="62" rx="4" class="svg-frame-bg" stroke-width="2"/>
+                      <!-- Dynamic connecting arcs (updated by rAF) -->
+                      <path class="pos-arc-top-1 svg-accent-line" d="M 41 49 Q 62 32 83 49" fill="none" stroke-width="1.6"/>
+                      <path class="pos-arc-bot-2 svg-accent-line" d="M 83 65 Q 104 82 125 65" fill="none" stroke-width="1.6"/>
+                      <path class="pos-arc-bot-1 svg-arc-soft" d="M 41 65 Q 62 80 83 65" fill="none" stroke-width="1.2" stroke-dasharray="3 2"/>
+                      <path class="pos-arc-top-2 svg-arc-soft" d="M 83 49 Q 104 34 125 49" fill="none" stroke-width="1.2" stroke-dasharray="3 2"/>
+                      <!-- 3 internal hollow ○ parts -->
+                      <circle class="pos-dot-1 svg-subj" cx="41" cy="57" r="7.5" stroke-width="2.4"/>
+                      <circle class="pos-dot-2 svg-subj" cx="83" cy="57" r="7.5" stroke-width="2.4"/>
+                      <circle class="pos-dot-3 svg-subj" cx="125" cy="57" r="7.5" stroke-width="2.4"/>
+                      <text x="83" y="108" text-anchor="middle" class="svg-mono-soft" font-size="9.5">ordem das partes ○-○-○</text>
+                    </svg>
+                  </div>
+                  <div class="text-side">
+                    <p class="card-desc">Ordem e disposição relativa das partes do sujeito no lugar.</p>
+                    <div class="card-ex"><strong>Ex.:</strong> sentado, deitado</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 10. Estado (Posse / Porte) -->
+              <article class="card card-horiz" data-id="10" tabindex="0" role="button" aria-label="Abrir detalhes de 10 Estado">
+                <div class="card-head">
+                  <div class="card-title-wrap">
+                    <span class="badge">10</span>
+                    <h2 class="card-title card-title-md">Estado (Posse / Porte)</h2>
+                  </div>
+                  <span class="card-tag">Adjacência externa</span>
+                </div>
+                <div class="card-horiz-body">
+                  <div class="icon-box">
+                    <svg class="cat-svg svg-10" width="166" height="122" viewBox="0 0 166 122" aria-hidden="true">
+                      <!-- Left thick solid ● shell + marker -->
+                      <g class="est-shell-left">
+                        <path d="M 67.5 27.1 A 31 31 0 0 0 67.5 80.9" fill="none" class="svg-ext-stroke" stroke-width="9" stroke-linecap="butt"/>
+                        <circle cx="34" cy="54" r="4.5" class="svg-ext"/>
+                      </g>
+                      <!-- Right thick solid ● shell + marker -->
+                      <g class="est-shell-right">
+                        <path d="M 98.5 27.1 A 31 31 0 0 1 98.5 80.9" fill="none" class="svg-ext-stroke" stroke-width="9" stroke-linecap="butt"/>
+                        <circle cx="132" cy="54" r="4.5" class="svg-ext"/>
+                      </g>
+                      <!-- Subject ○ intact in center -->
+                      <circle cx="83" cy="54" r="20" class="svg-subj" stroke-width="3"/>
+                      <text x="83" y="108" text-anchor="middle" class="svg-mono-soft" font-size="9.5">● adjacente a ○ (sem fusão)</text>
+                    </svg>
+                  </div>
+                  <div class="text-side">
+                    <p class="card-desc">Algo extrínseco adjacente que o sujeito porta ou veste.</p>
+                    <div class="card-ex"><strong>Ex.:</strong> vestido, calçado, armado</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>Aristóteles, <em>Categorias</em> (1b25–2a4) · Tomás de Aquino, <em>In Metaph.</em> V, lect. 9</span>
+      <span class="footer-right-live">Clique em qualquer card para detalhes · <strong>10 Categorias do Ser</strong></span>
+      <span class="footer-right-static">Legenda: <strong>○ Sujeito</strong> · <strong>● Extrínseco</strong> · 10 Categorias do Ser</span>
+    </footer>
+
+  </div>
+</div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-backdrop" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <span class="badge modal-badge" id="modal-badge">01</span>
+        <div>
+          <h2 id="modal-title">Substância</h2>
+          <div class="modal-terms" id="modal-terms"></div>
+        </div>
+      </div>
+      <button class="modal-close" id="modal-close" type="button" aria-label="Fechar (Esc)">×</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-stage">
+        <div class="modal-icon-frame" id="modal-icon-frame"></div>
+        <div class="modal-group-chip" id="modal-group-chip"></div>
+      </div>
+
+      <div class="modal-content">
+        <div class="modal-section">
+          <div class="modal-sec-label">DEFINIÇÃO</div>
+          <p id="modal-def"></p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-sec-label">POSIÇÃO NA DERIVAÇÃO TOMISTA</div>
+          <p id="modal-deriv"></p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-sec-label">EXEMPLOS (ARISTÓTELES, <em>CATEGORIAS</em>)</div>
+          <div class="modal-examples" id="modal-examples"></div>
+        </div>
+        <div class="modal-section modal-note-box">
+          <div class="modal-sec-label">DISTINÇÃO LÓGICA / CONCEITUAL</div>
+          <p id="modal-note"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="nav-btn" id="modal-prev" type="button">← Anterior</button>
+      <span class="modal-kbd-hint">Atalhos: ← / → para navegar · Esc para fechar</span>
+      <button class="nav-btn" id="modal-next" type="button">Próxima →</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
