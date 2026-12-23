@@ -7,7 +7,7 @@
 <script>
   (function () {
     var themes = ['quadriculado', 'obsidian', 'editorial', 'claro', 'esboco'];
-    var layouts = ['mapa', 'estudo', 'editorial'];
+    var layouts = ['mapa', 'estudo', 'editorial', 'classico'];
     var densities = ['resumo', 'completo'];
     var anims = ['hover', 'always', 'paused'];
 
@@ -78,6 +78,7 @@
         <button class="seg-btn" type="button" role="tab" data-set-layout="mapa" aria-selected="true">Mapa</button>
         <button class="seg-btn" type="button" role="tab" data-set-layout="estudo" aria-selected="false">Estudo</button>
         <button class="seg-btn" type="button" role="tab" data-set-layout="editorial" aria-selected="false">Editorial</button>
+        <button class="seg-btn" type="button" role="tab" data-set-layout="classico" aria-selected="false">Clássico</button>
       </div>
 
       <!-- DENSITY TOGGLE (visible only in Mapa) -->
@@ -536,6 +537,277 @@
             <div class="ed-head-inline"><span class="num">10</span><h2 class="ed-title ed-title-sm">Estado</h2></div>
             <div class="ed-ex">vestido, armado</div>
           </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================
+       VIEW 4: CLÁSSICO (Layout original b7ef9dc)
+       ================================================= -->
+  <main class="view view-classico" id="view-classico" aria-label="Layout clássico original das 10 categorias">
+    <!-- COLUMN 1: INTRÍNSECO AO SUJEITO -->
+    <section class="cl-col">
+      <div class="cl-group-header">
+        <span>INTRÍNSECO AO SUJEITO</span>
+        <span class="cl-range">01–03</span>
+      </div>
+
+      <div class="cl-col-container">
+        <!-- 01. Substância -->
+        <article class="cl-card cl-card-sub" data-id="01" tabindex="0" role="button" aria-label="Abrir detalhes de 01 Substância">
+          <div class="cl-head">
+            <div class="cl-title-wrap">
+              <span class="cl-badge">01</span>
+              <h2 class="cl-title">Substância</h2>
+            </div>
+            <span class="cl-tag">Sujeito · Essência</span>
+          </div>
+
+          <div class="cl-svg-stage svg-slot" data-svg-id="01" data-svg-prefix="c01" data-svg-variant="cl-sub"></div>
+
+          <div class="cl-text-bottom">
+            <p class="cl-desc">Essência do próprio sujeito;<br>aquilo que existe em si mesmo, não em outro.</p>
+            <div class="cl-ex"><strong>Ex.:</strong> homem, cavalo</div>
+          </div>
+        </article>
+
+        <!-- Vertical Branched Connector -->
+        <div class="cl-vert-connector" aria-hidden="true">
+          <svg width="460" height="54" viewBox="0 0 460 54" class="cl-vert-conn-svg">
+            <line x1="230" y1="0" x2="230" y2="14" class="cl-conn-line" stroke-width="1.6"/>
+            <rect x="65" y="12" width="330" height="22" rx="4" class="cl-conn-pill" stroke-width="1.1"/>
+            <text x="230" y="27" text-anchor="middle" class="cl-conn-text" font-size="10.5" font-weight="700">EXISTE NO SUJEITO (acidentes intrínsecos)</text>
+            <line x1="230" y1="34" x2="230" y2="43" class="cl-conn-line" stroke-width="1.6"/>
+            <line x1="115" y1="43" x2="345" y2="43" class="cl-conn-line" stroke-width="1.4"/>
+            <line x1="115" y1="43" x2="115" y2="51" class="cl-conn-line" stroke-width="1.4"/>
+            <polyline points="111,47 115,52 119,47" fill="none" class="cl-conn-line" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="345" y1="43" x2="345" y2="51" class="cl-conn-line" stroke-width="1.4"/>
+            <polyline points="341,47 345,52 349,47" fill="none" class="cl-conn-line" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- Sub-block: 02 Quantidade & 03 Qualidade -->
+        <div class="cl-sub-group">
+          <div class="cl-sub-group-label">Inerentes ao sujeito · (Matéria &amp; Forma)</div>
+          <div class="cl-sub-pair">
+            <article class="cl-card cl-card-vert" data-id="02" tabindex="0" role="button" aria-label="Abrir detalhes de 02 Quantidade">
+              <div class="cl-head cl-head-stack">
+                <div class="cl-title-wrap">
+                  <span class="cl-badge">02</span>
+                  <h2 class="cl-title cl-title-sm">Quantidade</h2>
+                </div>
+                <span class="cl-tag">Matéria · Extensão</span>
+              </div>
+              <div class="cl-svg-stage svg-slot" data-svg-id="02" data-svg-prefix="c02" data-svg-variant="cl-vert"></div>
+              <div class="cl-text-bottom">
+                <p class="cl-desc">Extensão e divisão em partes (medida interna).</p>
+                <div class="cl-ex"><strong>Ex.:</strong> 1,80 m; 3 unid.</div>
+              </div>
+            </article>
+
+            <article class="cl-card cl-card-vert" data-id="03" tabindex="0" role="button" aria-label="Abrir detalhes de 03 Qualidade">
+              <div class="cl-head cl-head-stack">
+                <div class="cl-title-wrap">
+                  <span class="cl-badge">03</span>
+                  <h2 class="cl-title cl-title-sm">Qualidade</h2>
+                </div>
+                <span class="cl-tag">Forma · Modo</span>
+              </div>
+              <div class="cl-svg-stage svg-slot" data-svg-id="03" data-svg-prefix="c03" data-svg-variant="cl-vert"></div>
+              <div class="cl-text-bottom">
+                <p class="cl-desc">Modo de ser intrínseco que determina o sujeito.</p>
+                <div class="cl-ex"><strong>Ex.:</strong> branco, sábio</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECTOR 1 -->
+    <div class="cl-conn-col" aria-hidden="true">
+      <svg width="36" height="40" viewBox="0 0 36 40">
+        <line x1="0" y1="20" x2="30" y2="20" class="cl-bridge-conn-line" stroke-width="2" stroke-dasharray="4 3"/>
+        <polyline points="24,13 33,20 24,27" fill="none" class="cl-bridge-conn-line" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- COLUMN 2: PONTE · RELAÇÃO -->
+    <section class="cl-col">
+      <div class="cl-group-header cl-group-header-bridge">
+        <span>PONTE · EM ORDEM A OUTRO</span>
+        <span class="cl-range">04</span>
+      </div>
+
+      <div class="cl-col-container cl-bridge-container">
+        <div class="cl-bridge-note">← inere no sujeito (○)</div>
+
+        <article class="cl-card cl-card-rel" data-id="04" tabindex="0" role="button" aria-label="Abrir detalhes de 04 Relação">
+          <div class="cl-head">
+            <div class="cl-title-wrap">
+              <span class="cl-badge">04</span>
+              <h2 class="cl-title">Relação</h2>
+            </div>
+            <span class="cl-tag">ad aliud</span>
+          </div>
+
+          <div class="cl-svg-stage svg-slot" data-svg-id="04" data-svg-prefix="c04" data-svg-variant="cl-rel"></div>
+
+          <div class="cl-text-bottom">
+            <p class="cl-desc">Inere no sujeito, mas seu ser próprio é <strong>referir-se a outro</strong>.</p>
+            <div class="cl-formula-box">Sujeito (○) + Fundamento<br>──▶ Termo (●)</div>
+            <div class="cl-ex"><strong>Ex.:</strong> pai de, maior que, semelhante</div>
+          </div>
+        </article>
+
+        <div class="cl-bridge-note">aponta para outro (●) →</div>
+      </div>
+    </section>
+
+    <!-- CONNECTOR 2 -->
+    <div class="cl-conn-col" aria-hidden="true">
+      <svg width="36" height="40" viewBox="0 0 36 40">
+        <line x1="0" y1="20" x2="30" y2="20" class="cl-bridge-conn-line" stroke-width="2" stroke-dasharray="4 3"/>
+        <polyline points="24,13 33,20 24,27" fill="none" class="cl-bridge-conn-line" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- COLUMN 3: EXTRÍNSECO AO SUJEITO -->
+    <section class="cl-col">
+      <div class="cl-group-header">
+        <span>EXTRÍNSECO AO SUJEITO</span>
+        <span class="cl-range">05–10</span>
+      </div>
+
+      <div class="cl-col-container-bare">
+        <!-- ROW 1: PAR CAUSALIDADE -->
+        <div class="cl-pair-block">
+          <div class="cl-pair-block-header">
+            <span class="cl-pair-label">PAR · CAUSALIDADE (AÇÃO ↔ PAIXÃO)</span>
+            <span class="cl-pair-note">princípio ativo ↔ termo passivo</span>
+          </div>
+          <div class="cl-pair-grid">
+            <article class="cl-card cl-card-horiz" data-id="05" tabindex="0" role="button" aria-label="Abrir detalhes de 05 Ação">
+              <div class="cl-head">
+                <div class="cl-title-wrap">
+                  <span class="cl-badge">05</span>
+                  <h2 class="cl-title">Ação</h2>
+                </div>
+                <span class="cl-tag">Agente → Paciente</span>
+              </div>
+              <div class="cl-horiz-body">
+                <div class="cl-icon-box svg-slot" data-svg-id="05" data-svg-prefix="c05" data-svg-variant="cl-horiz"></div>
+                <div class="cl-text-side">
+                  <p class="cl-desc">Princípio no sujeito atuando sobre algo externo.</p>
+                  <div class="cl-ex"><strong>Ex.:</strong> cortar, empurrar</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="cl-card cl-card-horiz" data-id="06" tabindex="0" role="button" aria-label="Abrir detalhes de 06 Paixão">
+              <div class="cl-head">
+                <div class="cl-title-wrap">
+                  <span class="cl-badge">06</span>
+                  <h2 class="cl-title">Paixão</h2>
+                </div>
+                <span class="cl-tag">Paciente ← Agente</span>
+              </div>
+              <div class="cl-horiz-body">
+                <div class="cl-icon-box svg-slot" data-svg-id="06" data-svg-prefix="c06" data-svg-variant="cl-horiz"></div>
+                <div class="cl-text-side">
+                  <p class="cl-desc">Sujeito recebendo a ação de algo externo.</p>
+                  <div class="cl-ex"><strong>Ex.:</strong> ser cortado, ser empurrado</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- ROW 2: PAR MEDIDA EXTRÍNSECA -->
+        <div class="cl-pair-block">
+          <div class="cl-pair-block-header">
+            <span class="cl-pair-label">PAR · MEDIDA EXTRÍNSECA (TEMPO &amp; ESPAÇO)</span>
+            <span class="cl-pair-note">medidas externas do ente</span>
+          </div>
+          <div class="cl-pair-grid">
+            <article class="cl-card cl-card-horiz" data-id="07" tabindex="0" role="button" aria-label="Abrir detalhes de 07 Quando">
+              <div class="cl-head">
+                <div class="cl-title-wrap">
+                  <span class="cl-badge">07</span>
+                  <h2 class="cl-title">Quando</h2>
+                </div>
+                <span class="cl-tag">Tempo</span>
+              </div>
+              <div class="cl-horiz-body">
+                <div class="cl-icon-box svg-slot" data-svg-id="07" data-svg-prefix="c07" data-svg-variant="cl-horiz"></div>
+                <div class="cl-text-side">
+                  <p class="cl-desc">Medida externa de tempo (fluxo em que o sujeito está).</p>
+                  <div class="cl-ex"><strong>Ex.:</strong> ontem, ao meio-dia</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="cl-card cl-card-horiz" data-id="08" tabindex="0" role="button" aria-label="Abrir detalhes de 08 Onde">
+              <div class="cl-head">
+                <div class="cl-title-wrap">
+                  <span class="cl-badge">08</span>
+                  <h2 class="cl-title">Onde</h2>
+                </div>
+                <span class="cl-tag">Espaço</span>
+              </div>
+              <div class="cl-horiz-body">
+                <div class="cl-icon-box svg-slot" data-svg-id="08" data-svg-prefix="c08" data-svg-variant="cl-horiz"></div>
+                <div class="cl-text-side">
+                  <p class="cl-desc">Medida externa de lugar (espaço ocupado pelo sujeito).</p>
+                  <div class="cl-ex"><strong>Ex.:</strong> na praça, em casa</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- ROW 3: INDEPENDENTES (sem chave compartilhada) -->
+        <div class="cl-indep-row">
+          <div class="cl-indep-header">
+            <span class="cl-indep-label">CATEGORIAS INDEPENDENTES · DISPOSIÇÃO E PORTE</span>
+            <span class="cl-pair-note">sem chave compartilhada</span>
+          </div>
+          <div class="cl-indep-grid">
+            <article class="cl-card cl-card-horiz" data-id="09" tabindex="0" role="button" aria-label="Abrir detalhes de 09 Postura">
+              <div class="cl-head">
+                <div class="cl-title-wrap">
+                  <span class="cl-badge">09</span>
+                  <h2 class="cl-title">Postura</h2>
+                </div>
+                <span class="cl-tag">Disposição no lugar</span>
+              </div>
+              <div class="cl-horiz-body">
+                <div class="cl-icon-box svg-slot" data-svg-id="09" data-svg-prefix="c09" data-svg-variant="cl-horiz"></div>
+                <div class="cl-text-side">
+                  <p class="cl-desc">Ordem e disposição relativa das partes do sujeito no lugar.</p>
+                  <div class="cl-ex"><strong>Ex.:</strong> sentado, deitado</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="cl-card cl-card-horiz" data-id="10" tabindex="0" role="button" aria-label="Abrir detalhes de 10 Estado (Posse / Porte)">
+              <div class="cl-head">
+                <div class="cl-title-wrap">
+                  <span class="cl-badge">10</span>
+                  <h2 class="cl-title cl-title-md">Estado (Posse / Porte)</h2>
+                </div>
+                <span class="cl-tag">Adjacência externa</span>
+              </div>
+              <div class="cl-horiz-body">
+                <div class="cl-icon-box svg-slot" data-svg-id="10" data-svg-prefix="c10" data-svg-variant="cl-horiz"></div>
+                <div class="cl-text-side">
+                  <p class="cl-desc">Algo extrínseco adjacente que o sujeito porta ou veste.</p>
+                  <div class="cl-ex"><strong>Ex.:</strong> vestido, calçado, armado</div>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>

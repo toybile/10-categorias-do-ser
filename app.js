@@ -128,7 +128,7 @@
   };
 
   var ALLOWED_THEMES = ['quadriculado', 'obsidian', 'editorial', 'claro', 'esboco'];
-  var ALLOWED_LAYOUTS = ['mapa', 'estudo', 'editorial'];
+  var ALLOWED_LAYOUTS = ['mapa', 'estudo', 'editorial', 'classico'];
   var ALLOWED_DENSITIES = ['resumo', 'completo'];
   var ALLOWED_ANIMS = ['hover', 'always', 'paused'];
 
@@ -351,7 +351,7 @@
     var sId = slot.getAttribute('data-svg-id');
     var sPrefix = slot.getAttribute('data-svg-prefix') || ('s' + s);
     var variant = slot.getAttribute('data-svg-variant') || '';
-    var showMicro = variant.indexOf('mapa') === 0;
+    var showMicro = variant.indexOf('mapa') === 0 || variant.indexOf('cl-') === 0;
     slot.innerHTML = createCategorySvg(sId, sPrefix, showMicro);
   }
 
@@ -626,7 +626,7 @@
     openModal(CATEGORIES[nextIdx].id);
   }
 
-  document.querySelectorAll('.card[data-id], .open-cell[data-id]').forEach(function (el) {
+  document.querySelectorAll('.card[data-id], .cl-card[data-id], .open-cell[data-id]').forEach(function (el) {
     var id = el.getAttribute('data-id');
     el.addEventListener('click', function () { openModal(id); });
     el.addEventListener('mouseenter', function () { hoveredEl = this; });
@@ -879,7 +879,8 @@
         { layout: 'mapa', density: 'resumo' },
         { layout: 'mapa', density: 'completo' },
         { layout: 'estudo', density: 'resumo' },
-        { layout: 'editorial', density: 'resumo' }
+        { layout: 'editorial', density: 'resumo' },
+        { layout: 'classico', density: 'resumo' }
       ];
 
       states.forEach(function (st) {
