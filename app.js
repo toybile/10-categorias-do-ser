@@ -567,6 +567,10 @@
   document.querySelectorAll('.tile[data-select-id]').forEach(function (tile) {
     tile.addEventListener('click', function () {
       renderInspector(this.getAttribute('data-select-id'));
+      if (window.innerWidth <= 960) {
+        var insp = document.querySelector('.inspector');
+        if (insp && insp.scrollIntoView) insp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
     tile.addEventListener('mouseenter', function () { hoveredEl = this; });
     tile.addEventListener('mouseleave', function () { if (hoveredEl === this) hoveredEl = null; });

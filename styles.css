@@ -1973,48 +1973,400 @@ button:focus-visible,
 }
 
 /* =====================================================
-   SMALL SCREEN / FALLBACK
+   SMALL SCREEN / TABLET & MOBILE RESPONSIVENESS
    ===================================================== */
 @media (max-width: 1160px) {
   .legend-inline { display: none; }
 }
 
-@media (max-height: 520px), (max-width: 960px) {
+@media (max-height: 520px) and (min-width: 961px) {
   html:not([data-static="1"]),
   html:not([data-static="1"]) body {
     overflow: auto;
   }
   html:not([data-static="1"]) .page-shell {
     height: auto;
-    min-height: 100vh;
+    min-height: 100dvh;
     overflow: visible;
   }
+}
+
+@media (max-width: 960px) {
+  html:not([data-static="1"]),
+  html:not([data-static="1"]) body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: auto;
+  }
+  html:not([data-static="1"]) .page-shell {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: visible;
+    padding: 14px 16px 22px;
+    gap: 14px;
+  }
+
+  /* Header & Controls */
   html:not([data-static="1"]) .topbar {
     flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    padding-bottom: 12px;
   }
+  html:not([data-static="1"]) .brand {
+    width: 100%;
+  }
+  html:not([data-static="1"]) .brand-line {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  html:not([data-static="1"]) .brand-meta {
+    white-space: normal;
+    line-height: 1.35;
+  }
+  html:not([data-static="1"]) .legend-inline {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 11.8px;
+  }
+  html:not([data-static="1"]) .controls {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+  html:not([data-static="1"]) .seg-btn,
+  html:not([data-static="1"]) .dropdown-trigger {
+    min-height: 34px;
+    font-size: 12px;
+  }
+
+  /* Global mobile flex-reset: never collapse flex: 1 1 0 inside auto-height containers */
+  html:not([data-static="1"]) .view,
+  html:not([data-static="1"]) .mapa-col,
+  html:not([data-static="1"]) .col3-stack,
+  html:not([data-static="1"]) .row-group,
+  html:not([data-static="1"]) .row-pair,
+  html:not([data-static="1"]) .bridge-wrap,
+  html:not([data-static="1"]) .card,
+  html:not([data-static="1"]) .card-sub,
+  html:not([data-static="1"]) .card-vert,
+  html:not([data-static="1"]) .card-rel,
+  html:not([data-static="1"]) .card-horiz,
+  html:not([data-static="1"]) .h-text,
+  html:not([data-static="1"]) .estudo-map,
+  html:not([data-static="1"]) .sec-row,
+  html:not([data-static="1"]) .sec-grow,
+  html:not([data-static="1"]) .ext-grid,
+  html:not([data-static="1"]) .inspector,
+  html:not([data-static="1"]) .insp-body,
+  html:not([data-static="1"]) .band,
+  html:not([data-static="1"]) .b3-wrap,
+  html:not([data-static="1"]) .b3-cells,
+  html:not([data-static="1"]) .open-cell {
+    flex: none;
+    height: auto;
+    min-height: auto;
+  }
+
+  /* View 1: Mapa */
   html:not([data-static="1"]) .view-mapa {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 20px;
   }
   html:not([data-static="1"]) .conn-col {
     display: none;
   }
+  html:not([data-static="1"]) .card-sub {
+    gap: 10px;
+  }
+  html:not([data-static="1"]) .card-sub .svg-slot {
+    flex: none;
+    height: 152px;
+  }
+  html:not([data-static="1"]) .branch-line {
+    flex: none;
+    height: 38px;
+  }
+  html:not([data-static="1"]) .mapa-subpair {
+    flex: none;
+    gap: 10px;
+  }
+  html:not([data-static="1"]) .card-vert .svg-slot {
+    flex: none;
+    height: 118px;
+  }
+  html:not([data-static="1"]) .bridge-wrap {
+    gap: 10px;
+  }
+  html:not([data-static="1"]) .bridge-hint {
+    white-space: normal;
+  }
+  html:not([data-static="1"]) .card-rel {
+    gap: 10px;
+  }
+  html:not([data-static="1"]) .card-rel .svg-slot {
+    flex: none;
+    height: 148px;
+  }
+  html:not([data-static="1"]) .col3-stack {
+    gap: 16px;
+  }
+  html:not([data-static="1"]) .row-group {
+    gap: 8px;
+  }
+  html:not([data-static="1"]) .row-pair {
+    gap: 10px;
+  }
+  html:not([data-static="1"]) .card-horiz .h-icon,
+  html:not([data-static="1"]) .h-icon.svg-slot {
+    flex: 0 0 116px;
+    height: 92px;
+    max-height: none;
+  }
+  html:not([data-static="1"]) .card-horiz .h-text {
+    flex: 1 1 0;
+  }
+
+  /* View 2: Estudo (Inspector on top for immediate reading) */
   html:not([data-static="1"]) .view-estudo {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  html:not([data-static="1"]) .inspector {
+    order: -1;
+    overflow: visible;
+  }
+  html:not([data-static="1"]) .insp-stage {
+    flex: none;
+    height: 156px;
+  }
+  html:not([data-static="1"]) .insp-body {
+    overflow: visible;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  html:not([data-static="1"]) .insp-foot {
+    border-radius: 0 0 12px 12px;
+  }
+  html:not([data-static="1"]) .tile-int {
+    height: auto;
+    min-height: 122px;
+  }
+  html:not([data-static="1"]) .tile-int .tile-icon {
+    flex: none;
+    height: 76px;
+  }
+  html:not([data-static="1"]) .tile-bridge {
+    height: auto;
+    min-height: 88px;
+  }
+  html:not([data-static="1"]) .tile-bicon {
+    flex: 0 0 124px;
+    height: 72px;
+  }
+  html:not([data-static="1"]) .ext-grid {
+    grid-template-rows: auto;
+    gap: 10px;
+  }
+  html:not([data-static="1"]) .tile-ext {
+    min-height: 82px;
+  }
+  html:not([data-static="1"]) .tile-hicon {
+    flex: 0 0 98px;
+    height: 70px;
+  }
+
+  /* View 3: Editorial */
+  html:not([data-static="1"]) .view-editorial {
+    gap: 6px;
   }
   html:not([data-static="1"]) .band {
     grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px 0;
   }
-  html:not([data-static="1"]) .b1-content,
-  html:not([data-static="1"]) .b2-content,
-  html:not([data-static="1"]) .b3-cells {
+  html:not([data-static="1"]) .band-1,
+  html:not([data-static="1"]) .band-2,
+  html:not([data-static="1"]) .band-3 {
+    flex: none;
+  }
+  html:not([data-static="1"]) .band-2 {
+    margin: 0;
+    padding: 14px 12px;
+    border-radius: 10px;
+  }
+  html:not([data-static="1"]) .b1-content {
     grid-template-columns: 1fr 1fr;
+    height: auto;
+    gap: 10px;
   }
-  html:not([data-static="1"]) .b3-brackets,
-  html:not([data-static="1"]) .b1-arrow {
+  html:not([data-static="1"]) .open-cell-horiz {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+  html:not([data-static="1"]) .b1-arrow,
+  html:not([data-static="1"]) .b3-brackets {
     display: none;
   }
+  html:not([data-static="1"]) .v-sep {
+    border-left: none;
+    border-top: 1px solid var(--border-soft);
+  }
+  html:not([data-static="1"]) .ed-icon-lg {
+    flex: 0 0 112px;
+    height: 102px;
+  }
+  html:not([data-static="1"]) .ed-icon-md {
+    flex: none;
+    height: 92px;
+  }
+  html:not([data-static="1"]) .b2-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    gap: 10px;
+  }
+  html:not([data-static="1"]) .ed-icon-rel {
+    flex: none;
+    width: 184px;
+    height: 104px;
+  }
+  html:not([data-static="1"]) .b2-ex {
+    text-align: center;
+  }
+  html:not([data-static="1"]) .b3-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  html:not([data-static="1"]) .ed-icon-sm {
+    flex: none;
+    height: 84px;
+  }
+
+  /* Footer */
+  html:not([data-static="1"]) .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 680px) {
+  html:not([data-static="1"]) .page-shell {
+    padding: 12px 12px 18px;
+  }
+  html:not([data-static="1"]) .dropdown[data-dropdown="theme"] .dropdown-menu {
+    left: 0;
+    right: auto;
+  }
+  html:not([data-static="1"]) .dropdown[data-dropdown="anim"] .dropdown-menu {
+    left: auto;
+    right: 0;
+  }
+  html:not([data-static="1"]) .row-pair {
+    grid-template-columns: 1fr;
+  }
+  html:not([data-static="1"]) .card-horiz {
+    padding: 11px 12px;
+    gap: 12px;
+  }
+  html:not([data-static="1"]) .card-title {
+    font-size: 14.5px;
+    white-space: normal;
+  }
+  html:not([data-static="1"]) .card-tag {
+    font-size: 9.5px;
+  }
+  html:not([data-static="1"]) .ext-grid {
+    grid-template-columns: 1fr;
+  }
+  html:not([data-static="1"]) .modal-backdrop {
+    padding: 10px;
+    align-items: flex-end;
+  }
+  html:not([data-static="1"]) .modal-dialog {
+    max-height: calc(100dvh - 20px);
+    border-radius: 14px;
+  }
+  html:not([data-static="1"]) .modal-header {
+    padding: 14px 16px;
+  }
+  html:not([data-static="1"]) .modal-header h2 {
+    font-size: 19px;
+  }
   html:not([data-static="1"]) .modal-body {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 16px;
+  }
+  html:not([data-static="1"]) .modal-stage {
+    padding: 14px 12px;
+  }
+  html:not([data-static="1"]) .modal-icon-frame {
+    min-height: 126px;
+  }
+  html:not([data-static="1"]) .modal-icon-frame svg {
+    width: 184px;
+  }
+  html:not([data-static="1"]) .modal-close {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+  html:not([data-static="1"]) .modal-footer {
+    padding: 12px 16px;
+  }
+  html:not([data-static="1"]) .modal-kbd-hint {
+    display: none;
+  }
+  html:not([data-static="1"]) .nav-btn {
+    min-height: 38px;
+    padding: 8px 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  html:not([data-static="1"]) .int-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  html:not([data-static="1"]) .tile-int[data-select-id="01"] {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    min-height: 92px;
+  }
+  html:not([data-static="1"]) .tile-int[data-select-id="01"] .tile-icon {
+    flex: 0 0 96px;
+    height: 76px;
+  }
+  html:not([data-static="1"]) .open-cell-horiz {
+    flex-direction: column;
+    text-align: center;
+  }
+  html:not([data-static="1"]) .mapa-subpair {
+    gap: 8px;
+  }
+  html:not([data-static="1"]) .card-vert {
+    padding: 10px 8px;
+  }
+  html:not([data-static="1"]) .card-vert .card-title {
+    font-size: 13.5px;
+  }
+  html:not([data-static="1"]) .card-vert .svg-slot {
+    height: 104px;
+  }
+}
+
+@media (max-width: 340px) {
+  html:not([data-static="1"]) .mapa-subpair,
+  html:not([data-static="1"]) .b1-content,
+  html:not([data-static="1"]) .b3-cells {
     grid-template-columns: 1fr;
   }
 }
