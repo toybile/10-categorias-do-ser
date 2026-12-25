@@ -8,11 +8,12 @@ Diagrama interativo e animado das **10 categorias do ser** em Aristóteles, cons
 
 ## Recursos
 
-- **4 layouts intercambiáveis no topo:**
+- **5 layouts intercambiáveis no topo:**
   - **`Mapa`** — grade enxuta de 3 colunas sem caixas tracejadas aninhadas, com alternador **`Resumo | Completo`**.
   - **`Estudo`** — *split master-detail* com índice silencioso à esquerda e inspetor completo ao vivo à direita (navegação `←` / `→`).
   - **`Editorial`** — 3 faixas horizontais abertas separadas por filetes de `1px`, com tipografia serifada e 6 colunas limpas na faixa extrínseca.
   - **`Clássico`** — organização original completa (contêineres tracejados, cabeçalhos em pílula, descrições, tags e exemplos visíveis em todos os cards).
+  - **`Praticar`** — 16 desafios de recuperação ativa classificando frases nas 10 categorias (incluindo armadilhas clássicas como *Estado × Qualidade*, *Onde × Postura* e *Ação × Paixão*), com revelação do diagrama SVG após a resposta, explicação formativa e progresso salvo localmente.
 - **Nitidez nativa 1:1 e zero scroll** em telas desktop (layout fluido nativo com `flex`/`grid` e `clamp()`, sem `transform: scale`).
 - **5 temas ao vivo:** `Quadriculado`, `Obsidian Dark`, `Editorial`, `Claro` e `Esboço`.
 - **Legenda geométrica unificada:**
@@ -61,7 +62,7 @@ Links diretos (mantidos fora do embed do README para carregamento rápido da pá
 
 ## Parâmetros de URL úteis
 
-- `#layout=mapa|estudo|editorial|classico` — abre direto no layout desejado.
+- `#layout=mapa|estudo|editorial|classico|praticar` — abre direto no layout desejado.
 - `#density=resumo|completo` — controla a densidade do layout `Mapa`.
 - `#theme=quadriculado|obsidian|editorial|claro|esboco` — abre direto no tema desejado.
 - `#anim=hover|always|paused` — define o modo de animação.

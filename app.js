@@ -128,7 +128,7 @@
   };
 
   var ALLOWED_THEMES = ['quadriculado', 'obsidian', 'editorial', 'claro', 'esboco'];
-  var ALLOWED_LAYOUTS = ['mapa', 'estudo', 'editorial', 'classico'];
+  var ALLOWED_LAYOUTS = ['mapa', 'estudo', 'editorial', 'classico', 'praticar'];
   var ALLOWED_DENSITIES = ['resumo', 'completo'];
   var ALLOWED_ANIMS = ['hover', 'always', 'paused'];
 
@@ -482,6 +482,8 @@
     updateAnimLabels();
     if (layout === 'estudo') {
       renderInspector(selectedId);
+    } else if (layout === 'praticar') {
+      renderCatQuiz();
     }
     if (persist) {
       try { localStorage.setItem('cat-aristoteles-layout', layout); } catch (e) {}
@@ -658,6 +660,8 @@
     } else if (root.getAttribute('data-layout') === 'estudo') {
       if (ev.key === 'ArrowLeft') stepInspector(-1);
       else if (ev.key === 'ArrowRight') stepInspector(1);
+    } else if (root.getAttribute('data-layout') === 'praticar') {
+      handleCatQuizKey(ev);
     }
   });
 
@@ -810,12 +814,414 @@
     requestAnimationFrame(tick);
   }
 
+  /* ---------- PRATICAR (Recuperação ativa · 16 desafios) ---------- */
+  var CAT_QUIZ_BANK = [
+    {
+      id: 'cq01', zone: 'intrinseco', correctId: '01',
+      before: '«', target: 'Este cavalo', after: '» corre pelo campo.',
+      hint: 'Sujeito concreto que subsiste em si mesmo (○), sem inerir em outro.',
+      options: ['01', '03', '02', '04'],
+      why: 'Designa o indivíduo concreto que existe em si (in se) e serve de sujeito aos acidentes: substância primeira (οὐσία).',
+      trapNote: 'Não é Qualidade nem Quantidade porque não nomeia uma determinação inerente ao sujeito, mas o próprio sujeito.'
+    },
+    {
+      id: 'cq02', zone: 'intrinseco', correctId: '02',
+      before: 'A mesa mede ', target: '1,80 metro de comprimento', after: '.',
+      hint: 'Medida interna contínua ligada à extensão material de ○.',
+      options: ['02', '03', '08', '10'],
+      why: 'Extensão mensurável em partes integrantes consequente à matéria: Quantidade contínua (ποσόν).',
+      trapNote: 'Não é Onde (08): aqui medimos o tamanho interno do sujeito, não o lugar que o contém.'
+    },
+    {
+      id: 'cq03', zone: 'intrinseco', correctId: '02',
+      before: 'O discurso contém exatamente ', target: 'três argumentos', after: '.',
+      hint: 'Enumeração em unidades distintas — Aristóteles trata o número e a fala aqui.',
+      options: ['02', '04', '03', '05'],
+      why: 'Aristóteles (Cat. 6, 4b20–25) inclui o número e o discurso como Quantidade discreta.',
+      trapNote: 'Não confunda com Relação (04): contar unidades intrínsecas não depende de um termo correlato externo.'
+    },
+    {
+      id: 'cq04', zone: 'intrinseco', correctId: '03',
+      before: 'A parede está pintada de ', target: 'branco', after: '.',
+      hint: 'Modo de ser intrínseco que determina a forma sensível de ○.',
+      options: ['03', '10', '01', '02'],
+      why: 'Cor e demais determinações formais sensíveis que qualificam o sujeito pertencem à Qualidade (ποιόν).',
+      trapNote: 'Não é Estado (10): o branco qualifica o modo de ser da superfície, não é um objeto extrínseco vestido/portado.'
+    },
+    {
+      id: 'cq05', zone: 'intrinseco', correctId: '03',
+      before: 'Helena está ', target: 'com febre', after: ' desde ontem.',
+      hint: 'Armadilha clássica: alteração passageira INTERNA ao sujeito (○), sem objeto externo portado.',
+      options: ['03', '10', '06', '07'],
+      why: 'Disposição passageira (διάθεσις) interna ao corpo pertence à Qualidade (03) — mesmo sendo temporária.',
+      trapNote: 'Não é Estado/Porte (10): em português “estado” mistura condição interna com ἔχειν (algo extrínseco ● adjacente).'
+    },
+    {
+      id: 'cq06', zone: 'intrinseco', correctId: '03',
+      before: 'Sócrates é ', target: 'sábio', after: ' (hábito intelectual estável).',
+      hint: 'Determinação formal durável da mente (ἕξις).',
+      options: ['03', '10', '01', '04'],
+      why: 'Hábitos estáveis (ἕξις), como ciência e virtude, pertencem à Qualidade (Cat. 8, 8b26).',
+      trapNote: 'Não confundir com a 10ª categoria (habitus / ἔχειν), que significa posse/porte extrínseco junto ao corpo.'
+    },
+    {
+      id: 'cq07', zone: 'ponte', correctId: '04',
+      before: 'O número oito é o ', target: 'dobro de', after: ' quatro.',
+      hint: 'Inere em ○, mas sua definição aponta necessariamente para ● (ad aliud).',
+      options: ['04', '02', '01', '03'],
+      why: 'Embora tenha fundamento quantitativo, “dobro de” só se define em referência a outro termo: Relação (πρός τι).',
+      trapNote: 'Não basta ser Quantidade (02): o ser próprio do relativo consiste inteiramente no vínculo ○ → ●.'
+    },
+    {
+      id: 'cq08', zone: 'ponte', correctId: '04',
+      before: 'Sócrates é ', target: 'pai de', after: ' seu filho.',
+      hint: 'Exige três elementos: sujeito (○) + fundamento + termo correlato (●).',
+      options: ['04', '05', '01', '09'],
+      why: 'Paternidade é Relação (04): funda-se na geração e refere o sujeito necessariamente ao termo correlato (filho).',
+      trapNote: 'A geração passada foi Ação (05); o vínculo permanente “ser pai de” é Relação (04).'
+    },
+    {
+      id: 'cq09', zone: 'extrinseco', correctId: '05',
+      before: 'O ferreiro está ', target: 'cortando', after: ' o ferro.',
+      hint: 'Sujeito (○) atua como princípio ativo sobre algo externo (●).',
+      options: ['05', '06', '04', '10'],
+      why: 'Operação transitiva que parte do agente ○ e atinge o paciente externo ●: Ação (ποιεῖν).',
+      trapNote: 'Se a frase descrevesse o ferro “sendo cortado”, seria o correlato inverso: Paixão (06).'
+    },
+    {
+      id: 'cq10', zone: 'extrinseco', correctId: '06',
+      before: 'A árvore foi ', target: 'cortada', after: ' pelo lenhador.',
+      hint: 'Sujeito (○) recebe efeito de uma causa eficiente externa (●).',
+      options: ['06', '05', '10', '03'],
+      why: 'Na lógica aristotélica, Paixão (πάσχειν) é receber uma ação proveniente de fora (○ ← ●), não apenas emoção.',
+      trapNote: 'Não é Ação (05): o sujeito gramatical “a árvore” é o paciente, não o agente.'
+    },
+    {
+      id: 'cq11', zone: 'extrinseco', correctId: '07',
+      before: 'A aula aconteceu ', target: 'ao meio-dia', after: '.',
+      hint: 'Medida extrínseca tomada do fluxo temporal (antes/depois).',
+      options: ['07', '08', '02', '09'],
+      why: 'Situa o acontecimento no fluxo do tempo: categoria Quando (ποτέ).',
+      trapNote: 'Compartilha o estatuto de medida extrínseca com Onde (08), mas mede sucessão temporal, não lugar fixo.'
+    },
+    {
+      id: 'cq12', zone: 'extrinseco', correctId: '08',
+      before: 'Aristóteles ensinava ', target: 'no Liceu', after: '.',
+      hint: 'Localização global de ○ no espaço circundante, sem detalhar a posição do corpo.',
+      options: ['08', '09', '07', '10'],
+      why: 'Responde apenas “em que lugar?” — medida extrínseca espacial imóvel: Onde (πού).',
+      trapNote: 'Não é Postura (09): não informa se as partes do corpo estavam de pé, sentadas ou deitadas.'
+    },
+    {
+      id: 'cq13', zone: 'extrinseco', correctId: '09',
+      before: 'O aluno está ', target: 'sentado', after: ' na sala.',
+      hint: 'Ordem relativa das partes do próprio sujeito (○-○-○) no lugar.',
+      options: ['09', '08', '10', '03'],
+      why: 'Acrescenta ao Onde a disposição espacial interna das partes do corpo: Postura / Sítio (κεῖσθαι).',
+      trapNote: '“Na sala” seria Onde (08); “sentado” especifica o arranjo entre tronco, pernas e cabeça.'
+    },
+    {
+      id: 'cq14', zone: 'extrinseco', correctId: '09',
+      before: 'O soldado está ', target: 'deitado', after: ' no acampamento.',
+      hint: 'Configuração horizontal relativa das partes de ○.',
+      options: ['09', '08', '06', '10'],
+      why: 'Trata da disposição das partes integrantes do corpo situado: Postura (09).',
+      trapNote: 'Não é Estado (10): não envolve um corpo extrínseco ● acoplado ou vestido pelo soldado.'
+    },
+    {
+      id: 'cq15', zone: 'extrinseco', correctId: '10',
+      before: 'O mensageiro chegou ', target: 'calçado e armado', after: '.',
+      hint: 'Elementos externos (●) adjacentes a ○, sem fusão formal ou substancial.',
+      options: ['10', '03', '09', '08'],
+      why: 'Adjacência extrínseca de algo portado junto ao corpo: Estado / Posse / Porte (ἔχειν; Cat. 2a2–3).',
+      trapNote: 'Diferente de Qualidade (03), calçado e arma continuam substâncias externas distintas do sujeito.'
+    },
+    {
+      id: 'cq16', zone: 'extrinseco', correctId: '10',
+      before: 'A estátua está ', target: 'vestida', after: ' com um manto de linho.',
+      hint: 'Adjacência externa imediata (● ao redor de ○, mantendo fresta conceitual).',
+      options: ['10', '03', '04', '06'],
+      why: 'Vestimenta adjacente sem fusão é o exemplo paradigmático de ἔχειν / Estado (10) em Aristóteles.',
+      trapNote: 'Se o manto se fundisse na forma do mármore (esculpido nele), seria figura — Qualidade (03).'
+    }
+  ];
+
+  var CAT_PROG_KEY = 'cat-progress-v1';
+  var catProg = { solved: {}, bestScore: null };
+  try {
+    var savedCat = localStorage.getItem(CAT_PROG_KEY);
+    if (savedCat) {
+      var parsedCat = JSON.parse(savedCat);
+      if (parsedCat && typeof parsedCat === 'object') {
+        catProg.solved = parsedCat.solved || {};
+        catProg.bestScore = typeof parsedCat.bestScore === 'number' ? parsedCat.bestScore : null;
+      }
+    }
+  } catch (e) {}
+
+  function saveCatProg() {
+    try { localStorage.setItem(CAT_PROG_KEY, JSON.stringify(catProg)); } catch (e) {}
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'atlas-progress',
+          module: 'categorias',
+          doneCount: Object.keys(catProg.solved).length,
+          totalCount: CAT_QUIZ_BANK.length,
+          bestScore: catProg.bestScore
+        }, '*');
+      }
+    } catch (e) {}
+  }
+
+  var catQuizState = {
+    filter: 'all',
+    queue: [],
+    idx: 0,
+    score: 0,
+    chosen: null,
+    finished: false,
+    zoneStats: { intrinseco: [0, 0], ponte: [0, 0], extrinseco: [0, 0] }
+  };
+
+  function shuffleCatArr(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function catQuizItemsFor(filter) {
+    var base = filter === 'all'
+      ? CAT_QUIZ_BANK.slice()
+      : CAT_QUIZ_BANK.filter(function (q) { return q.zone === filter; });
+    return shuffleCatArr(base).map(function (q) {
+      return {
+        id: q.id, zone: q.zone, correctId: q.correctId,
+        before: q.before, target: q.target, after: q.after,
+        hint: q.hint, options: shuffleCatArr(q.options),
+        why: q.why, trapNote: q.trapNote
+      };
+    });
+  }
+
+  function startCatQuiz(filter) {
+    if (filter) catQuizState.filter = filter;
+    catQuizState.queue = catQuizItemsFor(catQuizState.filter);
+    catQuizState.idx = 0;
+    catQuizState.score = 0;
+    catQuizState.chosen = null;
+    catQuizState.finished = false;
+    catQuizState.zoneStats = { intrinseco: [0, 0], ponte: [0, 0], extrinseco: [0, 0] };
+    renderCatQuiz();
+  }
+
+  function answerCatQuiz(optIdx) {
+    if (catQuizState.finished || catQuizState.chosen !== null) return;
+    var item = catQuizState.queue[catQuizState.idx];
+    if (!item) return;
+    catQuizState.chosen = optIdx;
+    var pickedId = item.options[optIdx];
+    var isRight = pickedId === item.correctId;
+    catQuizState.zoneStats[item.zone][1] += 1;
+    if (isRight) {
+      catQuizState.score += 1;
+      catQuizState.zoneStats[item.zone][0] += 1;
+      catProg.solved[item.id] = true;
+      saveCatProg();
+    }
+    renderCatQuiz();
+  }
+
+  function nextCatQuiz() {
+    if (catQuizState.chosen === null) return;
+    if (catQuizState.idx + 1 >= catQuizState.queue.length) {
+      catQuizState.finished = true;
+      var pct = Math.round((catQuizState.score / Math.max(1, catQuizState.queue.length)) * 100);
+      if (catQuizState.filter === 'all' && (catProg.bestScore === null || pct > catProg.bestScore)) {
+        catProg.bestScore = pct;
+      }
+      saveCatProg();
+    } else {
+      catQuizState.idx += 1;
+      catQuizState.chosen = null;
+    }
+    renderCatQuiz();
+  }
+
+  function handleCatQuizKey(ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (catQuizState.finished) return;
+    if (catQuizState.chosen === null && ['1', '2', '3', '4'].indexOf(ev.key) !== -1) {
+      answerCatQuiz(parseInt(ev.key, 10) - 1);
+    } else if (catQuizState.chosen !== null && ev.key === 'Enter') {
+      ev.preventDefault();
+      nextCatQuiz();
+    }
+  }
+
+  function escapeCatHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function zoneLabel(z) {
+    if (z === 'intrinseco') return 'Intrínseco (01–03)';
+    if (z === 'ponte') return 'Ponte (04)';
+    return 'Extrínseco (05–10)';
+  }
+
+  function renderCatQuiz() {
+    var shell = document.getElementById('cat-quiz-shell');
+    if (!shell) return;
+    if (!catQuizState.queue.length) {
+      catQuizState.queue = catQuizItemsFor(catQuizState.filter);
+    }
+    var solvedTotal = Object.keys(catProg.solved).length;
+    var filters = [
+      ['all', 'Todas (16)'],
+      ['intrinseco', 'Intrínseco'],
+      ['ponte', 'Ponte'],
+      ['extrinseco', 'Extrínseco']
+    ];
+    var topHtml =
+      '<div class="cq-top">' +
+        '<div class="cq-filters" role="group" aria-label="Filtrar desafios por zona">' +
+          filters.map(function (f) {
+            return '<button type="button" class="cq-pill" data-cq-filter="' + f[0] + '" aria-pressed="' + (catQuizState.filter === f[0]) + '">' + f[1] + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="cq-stats">' +
+          '<span>Dominadas: ' + solvedTotal + '/' + CAT_QUIZ_BANK.length + '</span>' +
+          '<span>Rodada: ' + catQuizState.score + '/' + catQuizState.queue.length + '</span>' +
+        '</div>' +
+      '</div>';
+
+    if (catQuizState.finished) {
+      var total = catQuizState.queue.length;
+      var pct = Math.round((catQuizState.score / Math.max(1, total)) * 100);
+      var z = catQuizState.zoneStats;
+      shell.innerHTML =
+        topHtml +
+        '<div class="cq-track"><div class="cq-fill" style="width:100%"></div></div>' +
+        '<div class="cq-summary">' +
+          '<div class="cq-kicker">Rodada concluída</div>' +
+          '<div class="cq-sum-score">' + pct + '%</div>' +
+          '<p class="cq-sum-sub">' + catQuizState.score + ' de ' + total + ' classificações corretas. ' +
+            (pct === 100 ? 'Domínio completo deste conjunto — experimente revisar as armadilhas de Estado × Qualidade no modo Estudo.' : 'Revise as fichas das categorias erradas para fixar a distinção entre ○ intrínseco e ● extrínseco.') +
+          '</p>' +
+          '<div class="cq-sum-grid">' +
+            '<div class="cq-sum-box"><strong>' + z.intrinseco[0] + '/' + z.intrinseco[1] + '</strong><span>Intrínseco (01–03)</span></div>' +
+            '<div class="cq-sum-box"><strong>' + z.ponte[0] + '/' + z.ponte[1] + '</strong><span>Ponte (04)</span></div>' +
+            '<div class="cq-sum-box"><strong>' + z.extrinseco[0] + '/' + z.extrinseco[1] + '</strong><span>Extrínseco (05–10)</span></div>' +
+          '</div>' +
+          '<div class="cq-sum-actions">' +
+            '<button type="button" class="cq-btn cq-btn-primary" data-cq-restart="1">Refazer rodada</button>' +
+            '<button type="button" class="cq-btn" data-cq-goto-estudo="1">Voltar ao Estudo</button>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
+
+    var item = catQuizState.queue[catQuizState.idx];
+    var progressPct = Math.round(((catQuizState.idx + (catQuizState.chosen !== null ? 1 : 0)) / Math.max(1, catQuizState.queue.length)) * 100);
+    var revealed = catQuizState.chosen !== null;
+    var correctCat = findById(item.correctId);
+    var pickedId = revealed ? item.options[catQuizState.chosen] : null;
+    var isRight = revealed && pickedId === item.correctId;
+
+    var stageHtml = revealed
+      ? '<div class="cq-stage is-revealed">' +
+          '<div class="cq-stage-svg">' + createCategorySvg(correctCat.id, 'cqrev', false) + '</div>' +
+          '<div class="cq-stage-cap">' + escapeCatHtml(correctCat.id + ' · ' + correctCat.title + ' — ' + correctCat.caption) + '</div>' +
+        '</div>'
+      : '<div class="cq-stage">' +
+          '<details class="cq-hint-toggle">' +
+            '<summary>Ver dica geométrica</summary>' +
+            '<p class="cq-stage-hint">' + escapeCatHtml(item.hint) + '</p>' +
+          '</details>' +
+          '<p class="cq-stage-hint" style="font-size:11px;opacity:0.78">Diagrama SVG revelado após a resposta.</p>' +
+        '</div>';
+
+    var optsHtml = item.options.map(function (catId, i) {
+      var cat = findById(catId);
+      var cls = 'cq-opt';
+      if (revealed) {
+        if (catId === item.correctId) cls += ' is-correct';
+        else if (i === catQuizState.chosen) cls += ' is-wrong';
+        else cls += ' is-dim';
+      }
+      return (
+        '<button type="button" class="' + cls + '" data-cq-opt="' + i + '"' + (revealed ? ' disabled' : '') + '>' +
+          '<span class="cq-opt-key">' + (i + 1) + '</span>' +
+          '<span class="cq-opt-label">' + escapeCatHtml(cat.title) + '</span>' +
+          '<span class="cq-opt-num">' + cat.id + '</span>' +
+        '</button>'
+      );
+    }).join('');
+
+    var fbHtml = revealed
+      ? '<div class="cq-feedback ' + (isRight ? 'is-ok' : 'is-err') + '">' +
+          '<div class="cq-fb-title">' + (isRight ? 'Correto — ' : 'Incorreto — correta: ') + escapeCatHtml(correctCat.id + ' ' + correctCat.title) + '</div>' +
+          '<p>' + escapeCatHtml(item.why) + '</p>' +
+          '<p style="opacity:0.9"><strong>Distinção:</strong> ' + escapeCatHtml(item.trapNote) + '</p>' +
+          '<div class="cq-fb-actions">' +
+            '<button type="button" class="cq-btn" data-cq-open-modal="' + correctCat.id + '">Abrir ficha ' + correctCat.id + '</button>' +
+            '<button type="button" class="cq-btn cq-btn-primary" data-cq-next="1">' + (catQuizState.idx + 1 >= catQuizState.queue.length ? 'Ver resumo →' : 'Próxima →') + '</button>' +
+          '</div>' +
+        '</div>'
+      : '<div class="cq-kbd-hint">Atalhos: <code>1–4</code> responder · <code>Enter</code> avançar</div>';
+
+    shell.innerHTML =
+      topHtml +
+      '<div class="cq-track"><div class="cq-fill" style="width:' + progressPct + '%"></div></div>' +
+      '<article class="cq-card">' +
+        '<div class="cq-left">' +
+          '<div>' +
+            '<div class="cq-kicker-row">' +
+              '<span class="cq-kicker">Desafio ' + (catQuizState.idx + 1) + ' de ' + catQuizState.queue.length + '</span>' +
+              '<span class="cq-chip">' + zoneLabel(item.zone) + '</span>' +
+            '</div>' +
+            '<p class="cq-sentence" style="margin-top:12px">' + escapeCatHtml(item.before) + '<mark>' + escapeCatHtml(item.target) + '</mark>' + escapeCatHtml(item.after) + '</p>' +
+            '<p class="cq-prompt-sub" style="margin-top:8px">A que categoria aristotélica pertence a determinação destacada?</p>' +
+          '</div>' +
+          stageHtml +
+        '</div>' +
+        '<div class="cq-right">' +
+          '<div class="cq-opts">' + optsHtml + '</div>' +
+          fbHtml +
+        '</div>' +
+      '</article>';
+  }
+
+  var catQuizShell = document.getElementById('cat-quiz-shell');
+  if (catQuizShell) {
+    catQuizShell.addEventListener('click', function (ev) {
+      var fBtn = ev.target.closest('[data-cq-filter]');
+      if (fBtn) { startCatQuiz(fBtn.getAttribute('data-cq-filter')); return; }
+      var oBtn = ev.target.closest('[data-cq-opt]');
+      if (oBtn) { answerCatQuiz(parseInt(oBtn.getAttribute('data-cq-opt'), 10)); return; }
+      if (ev.target.closest('[data-cq-next]')) { nextCatQuiz(); return; }
+      if (ev.target.closest('[data-cq-restart]')) { startCatQuiz(catQuizState.filter); return; }
+      if (ev.target.closest('[data-cq-goto-estudo]')) { setLayout('estudo', true); return; }
+      var mBtn = ev.target.closest('[data-cq-open-modal]');
+      if (mBtn) { openModal(mBtn.getAttribute('data-cq-open-modal')); return; }
+    });
+  }
+
   /* ---------- INIT ---------- */
   setTheme(root.getAttribute('data-theme') || 'quadriculado', false);
   setDensity(root.getAttribute('data-density') || 'resumo', false);
   setLayout(root.getAttribute('data-layout') || 'mapa', false);
   setAnim(root.getAttribute('data-anim') || 'hover', false);
   renderInspector(selectedId);
+  renderCatQuiz();
+  saveCatProg();
 
   window.addEventListener('hashchange', function () {
     var p = readParams();
@@ -880,8 +1286,11 @@
         { layout: 'mapa', density: 'completo' },
         { layout: 'estudo', density: 'resumo' },
         { layout: 'editorial', density: 'resumo' },
-        { layout: 'classico', density: 'resumo' }
+        { layout: 'classico', density: 'resumo' },
+        { layout: 'praticar', density: 'resumo' }
       ];
+
+      report.quizCount = CAT_QUIZ_BANK.length;
 
       states.forEach(function (st) {
         setLayout(st.layout, false);

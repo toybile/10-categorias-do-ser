@@ -7,7 +7,7 @@
 <script>
   (function () {
     var themes = ['quadriculado', 'obsidian', 'editorial', 'claro', 'esboco'];
-    var layouts = ['mapa', 'estudo', 'editorial', 'classico'];
+    var layouts = ['mapa', 'estudo', 'editorial', 'classico', 'praticar'];
     var densities = ['resumo', 'completo'];
     var anims = ['hover', 'always', 'paused'];
 
@@ -79,6 +79,7 @@
         <button class="seg-btn" type="button" role="tab" data-set-layout="estudo" aria-selected="false">Estudo</button>
         <button class="seg-btn" type="button" role="tab" data-set-layout="editorial" aria-selected="false">Editorial</button>
         <button class="seg-btn" type="button" role="tab" data-set-layout="classico" aria-selected="false">Clássico</button>
+        <button class="seg-btn" type="button" role="tab" data-set-layout="praticar" aria-selected="false">Praticar</button>
       </div>
 
       <!-- DENSITY TOGGLE (visible only in Mapa) -->
@@ -811,6 +812,13 @@
         </div>
       </div>
     </section>
+  </main>
+
+  <!-- =================================================
+       VIEW 5: PRATICAR (Recuperação ativa · 16 desafios)
+       ================================================= -->
+  <main class="view view-praticar" id="view-praticar" aria-label="Praticar classificação nas 10 categorias">
+    <section class="cat-quiz-shell" id="cat-quiz-shell" aria-live="polite"></section>
   </main>
 
   <!-- FOOTER -->
